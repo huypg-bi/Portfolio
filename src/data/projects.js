@@ -39,7 +39,7 @@ export const projects = [
   },
   {
     id: 'sportgo',
-    name: 'SportGo · EXE101',
+    name: 'SportGo',
     kind: 'Dự án nhóm',
     description:
       'Nền tảng thể thao cầu lông, pickleball, bóng đá: ghép người chơi cùng trình độ, tìm sân và đặt lịch.',
