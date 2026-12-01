@@ -1,0 +1,200 @@
+@import 'tailwindcss';
+
+/* Bố cục hai cột; cùng điều kiện với isCompactViewport() của camera 3D. */
+@custom-variant wide (@media (min-width: 768px) and (min-aspect-ratio: 9/10));
+
+@theme inline {
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, 'Cascadia Code', monospace;
+  --font-pixel: var(--font-vt), var(--font-code), monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: #020617;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #22d3ee;
+    color: #020617;
+  }
+
+  :focus-visible {
+    outline: 2px dashed #fbbf24;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Thẻ bán trong suốt, viền sắc nét, góc vuông. */
+  .pixel-panel {
+    pointer-events: auto;
+    border: 2px solid color-mix(in oklab, var(--color-cyan-500) 30%, transparent);
+    background: color-mix(in oklab, var(--color-slate-950) 72%, transparent);
+    backdrop-filter: blur(12px);
+    box-shadow: 6px 6px 0 rgb(2 6 23 / 0.45);
+  }
+
+  .pixel-btn {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid var(--color-cyan-400);
+    padding: 0.55rem 1rem;
+    font-family: var(--font-code), monospace;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--color-cyan-100);
+    box-shadow: 4px 4px 0 rgb(8 145 178 / 0.55);
+    cursor: pointer;
+    transition:
+      transform 0.12s steps(2),
+      box-shadow 0.12s steps(2),
+      background-color 0.12s;
+  }
+
+  .pixel-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 rgb(8 145 178 / 0.55);
+    background: rgb(34 211 238 / 0.14);
+  }
+
+  .pixel-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 rgb(8 145 178 / 0.55);
+  }
+
+  .pixel-btn:disabled {
+    cursor: wait;
+    opacity: 0.6;
+  }
+
+  .pixel-btn-solid {
+    background: var(--color-cyan-400);
+    color: var(--color-slate-950);
+  }
+
+  .pixel-btn-solid:hover {
+    background: var(--color-cyan-300);
+  }
+
+  .pixel-input {
+    width: 100%;
+    border: 2px solid rgb(100 116 139 / 0.45);
+    background: rgb(2 6 23 / 0.75);
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-slate-100);
+  }
+
+  .pixel-input:focus {
+    border-color: var(--color-cyan-400);
+    outline: none;
+  }
+
+  .section-label {
+    font-family: var(--font-vt), monospace;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--color-fuchsia-300);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- Màn hình CRT trên máy tính voxel ---------- */
+.crt {
+  text-shadow: 0 0 6px rgb(34 211 238 / 0.35);
+}
+
+.crt-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(0 0 0 / 0.18) 3px 5px);
+  box-shadow: inset 0 0 80px rgb(0 0 0 / 0.6);
+}
+
+.crt-overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 110px;
+  background: linear-gradient(transparent, rgb(125 211 252 / 0.1), transparent);
+  animation: crt-sweep 6s linear infinite;
+}
+
+.crt-caret {
+  animation: blink 1s steps(1) infinite;
+}
+
+.crt-glitch {
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(34 211 238 / 0.55) 0 6px, transparent 6px 22px);
+  animation: crt-glitch 0.4s steps(5) forwards;
+}
+
+.loader-block {
+  animation: loader-hop 0.9s steps(3) infinite;
+}
+
+@keyframes crt-sweep {
+  from {
+    transform: translateY(-120px);
+  }
+  to {
+    transform: translateY(520px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes crt-glitch {
+  from {
+    opacity: 0.7;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes loader-hop {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-overlay::after,
+  .crt-caret,
+  .crt-glitch,
+  .loader-block {
+    animation: none;
+  }
+
+  .crt-glitch {
+    display: none;
+  }
+}
