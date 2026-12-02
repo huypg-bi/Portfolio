@@ -10,12 +10,12 @@ export const profile = {
   intro:
     'Mình xây dựng giao diện web và mobile gọn gàng, dễ dùng — từ ý tưởng, component cho đến bản deploy chạy thật.',
   about: [
+    'Mình là sinh viên năm cuối Kỹ thuật phần mềm tại Đại học FPT (GPA 7.68/10).',
     'Mình tập trung vào hệ sinh thái React: web với Vite và Tailwind CSS, mobile với React Native / Expo.',
     'Ngoài giao diện, mình làm việc với REST API trên Node.js (Express, MongoDB) và tham gia dự án có backend Go microservices, PostgreSQL và Docker Compose.',
   ],
   github: 'https://github.com/huypg-bi',
-  // TODO: điền link LinkedIn thật, ví dụ 'https://www.linkedin.com/in/ten-cua-ban'
-  linkedin: '',
-  // TODO: điền email liên hệ công khai, ví dụ 'ten.cua.ban@example.com'
+  linkedin: 'https://www.linkedin.com/in/huypg',
+  // Email liên hệ công khai.
   email: 'phamgiahuy2707@gmail.com',
 };
