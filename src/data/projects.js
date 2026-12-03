@@ -9,7 +9,7 @@ export const projects = [
       'Shop thời trang streetwear: giỏ hàng, wishlist, trang admin. Backend Go microservices qua API Gateway.',
     tags: ['React 19', 'Go', 'Gin', 'PostgreSQL', 'Docker'],
     github: 'https://github.com/huypg-bi/StreetVibe',
-    demo: '',
+    demo: 'https://street-vibe-hpg.vercel.app',
     preview: '/projects/streetvibe.jpg',
     color: '#f97316',
   },
